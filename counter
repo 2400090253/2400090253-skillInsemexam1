@@ -1,0 +1,68 @@
+import React, { useState } from 'react';
+
+const App = () => {
+  const [count, setCount] = useState(0);
+
+  const increment = () => {
+    setCount(prevCount => prevCount + 1);
+  };
+
+  const decrement = () => {
+    setCount(prevCount => prevCount - 1);
+  };
+
+  const reset = () => {
+    setCount(0);
+  };
+
+  const textColorClass = count > 0 ? 'text-green-400' : count < 0 ? 'text-red-400' : 'text-slate-300';
+
+  return (
+    <div className="min-h-screen bg-gray-900 flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-md p-8 bg-gray-800 rounded-xl shadow-2xl transition duration-500 hover:shadow-cyan-500/50">
+        <h1 className="text-4xl font-extrabold text-white mb-6 text-center tracking-tight">
+          Simple State Counter
+        </h1>
+
+        <div className="mb-8 p-6 bg-gray-900 rounded-lg border-2 border-gray-700">
+          <p className="text-xl font-medium text-gray-400 text-center mb-2">Current Value</p>
+          <p className={`text-8xl font-black text-center tabular-nums ${textColorClass} transition-colors duration-300`}>
+            {count}
+          </p>
+        </div>
+
+        <div className="flex flex-col space-y-4">
+
+          <div className="flex space-x-4">
+            <button
+              onClick={decrement}
+              className="flex-1 py-4 px-6 text-2xl font-bold bg-red-600 text-white rounded-xl shadow-lg hover:bg-red-700 active:bg-red-800 transition transform hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-red-500/50"
+              aria-label="Decrement counter"
+            >
+              Decrement
+            </button>
+
+            <button
+              onClick={increment}
+              className="flex-1 py-4 px-6 text-2xl font-bold bg-green-600 text-white rounded-xl shadow-lg hover:bg-green-700 active:bg-green-800 transition transform hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-green-500/50"
+              aria-label="Increment counter"
+            >
+              Increment
+            </button>
+          </div>
+
+          <button
+            onClick={reset}
+            className="w-full py-3 text-xl font-semibold bg-blue-500 text-white rounded-xl shadow-md hover:bg-blue-600 active:bg-blue-700 transition transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-blue-400/50 disabled:opacity-50"
+            disabled={count === 0}
+            aria-label="Reset counter to zero"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
